@@ -1,6 +1,6 @@
 # react-ecc-starter
 
-A client-side React 19 + Vite + TypeScript SPA starter wired with a curated subset of [Everything Claude Code (ECC)](https://github.com/everything-claude-code) — 11 specialist subagents, 15 slash commands, 11 skills, layered coding rules, and a `VITE_*` secret-guard hook.
+A client-side React 19 + Vite + TypeScript SPA starter wired with a curated subset of [Everything Claude Code (ECC)](https://github.com/affaan-m/everything-claude-code) — 11 specialist subagents, 15 slash commands, 11 skills, layered coding rules, and a `VITE_*` secret-guard hook.
 
 ## Stack
 
@@ -67,6 +67,9 @@ tests/e2e/                 Playwright specs
 ├── rules/                 common + typescript + web + react-spa.md
 ├── hooks/scripts/         vite-public-env-guard.mjs
 └── settings.json          permissions + hook wiring
+
+.github/workflows/
+└── ci.yml                 lint + type-check + test + build + security:scan
 ```
 
 ## Working with Claude Code
@@ -82,4 +85,4 @@ The starter is designed for AI-assisted development. Read `CLAUDE.md` for the wo
 
 ## License
 
-Private — adapt as needed.
+[MIT](LICENSE) — Copyright (c) 2026 Khoi Pham.

@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-05-17
+
+### Added
+
+- MIT `LICENSE`
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) — lint + type-check + test + build + security:scan on push and pull requests
+
+### Changed
+
+- Documentation portability — replaced hardcoded `/Users/dk/...` paths with a `git clone` + `export ECC=~/everything-claude-code` pattern across `CLAUDE.md`, `AGENTS.md`, `README.md`, and `.claude/README.md`
+- Corrected ECC repository URL to `https://github.com/affaan-m/everything-claude-code` and plugin marketplace slug to `affaan-m/everything-claude-code`
+
 ## [0.1.0] - 2026-05-16
 
 ### Added

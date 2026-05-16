@@ -16,7 +16,7 @@ Read the React 19 release notes and the React Router v7 migration guide before r
 
 ## Agents in this repo
 
-This React starter ships with 11 specialist subagents curated from [Everything Claude Code](https://github.com/everything-claude-code). They live in `.claude/agents/` and are invoked via the `Agent` tool with `subagent_type: <name>` (or by Claude Code automatically when the agent's `description` matches the task).
+This React starter ships with 11 specialist subagents curated from [Everything Claude Code](https://github.com/affaan-m/everything-claude-code). They live in `.claude/agents/` and are invoked via the `Agent` tool with `subagent_type: <name>` (or by Claude Code automatically when the agent's `description` matches the task).
 
 ### Roster
 
@@ -72,10 +72,15 @@ Use the `/build-fix` slash command — it walks through the standard repair flow
 
 ## Adding more agents
 
-If you need an agent that isn't here (e.g., `planner`, `database-reviewer`, `network-architect`, language-specific reviewers for Go/Rust/Swift), copy from ECC:
+If you need an agent that isn't here (e.g., `planner`, `database-reviewer`, `network-architect`, language-specific reviewers for Go/Rust/Swift), clone [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) and copy what you need:
 
 ```bash
-cp /Users/dk/Documents/GitHub/everything-claude-code/agents/<name>.md .claude/agents/
+# One-time: clone ECC anywhere on disk
+git clone https://github.com/affaan-m/everything-claude-code.git ~/everything-claude-code
+
+# Then copy agents in
+export ECC=~/everything-claude-code
+cp "$ECC/agents/<name>.md" .claude/agents/
 ```
 
-Or install ECC globally as a Claude Code plugin to get all 60 agents at once.
+Or install ECC as a Claude Code plugin (`/plugin marketplace add affaan-m/everything-claude-code` then `/plugin install ecc`) to get all 60+ agents at once.

@@ -1,6 +1,6 @@
 # react-ecc-starter — Claude Code project guide
 
-React 19 + Vite + TypeScript SPA wired with a curated subset of [Everything Claude Code (ECC)](https://github.com/everything-claude-code) plugin assets and AgentShield for AI-agent security scanning.
+React 19 + Vite + TypeScript SPA wired with a curated subset of [Everything Claude Code (ECC)](https://github.com/affaan-m/everything-claude-code) plugin assets and AgentShield for AI-agent security scanning.
 
 > See `AGENTS.md` for the React 19 + React Compiler warning that applies to every code-writing pass.
 
@@ -140,11 +140,16 @@ See `.claude/rules/react-spa.md` for the full conventions list, including anti-p
 
 ## Adding more ECC assets
 
-If you need a skill or agent that wasn't curated into this starter, copy it from `/Users/dk/Documents/GitHub/everything-claude-code/` into `.claude/`:
+This starter ships a curated subset of [Everything Claude Code](https://github.com/affaan-m/everything-claude-code). When you need a skill or agent that isn't here, clone ECC once and copy what you need:
 
 ```bash
-cp /path/to/everything-claude-code/skills/<skill-name>/SKILL.md .claude/skills/<skill-name>/
-cp /path/to/everything-claude-code/agents/<agent-name>.md .claude/agents/
+# One-time: clone ECC anywhere on disk
+git clone https://github.com/affaan-m/everything-claude-code.git ~/everything-claude-code
+
+# Then point ECC at your clone and copy assets in
+export ECC=~/everything-claude-code
+cp -R "$ECC/skills/<skill-name>" .claude/skills/
+cp "$ECC/agents/<agent-name>.md" .claude/agents/
 ```
 
-Or install ECC globally as a Claude Code plugin (`/plugin marketplace add everything-claude-code` then `/plugin install ecc`) to get all ~230 skills + 60 agents + 75 commands.
+Or install ECC as a Claude Code plugin (`/plugin marketplace add affaan-m/everything-claude-code` then `/plugin install ecc`) to get all 230+ skills, 60+ agents, and 75+ commands at once.
