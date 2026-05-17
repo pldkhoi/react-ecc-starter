@@ -32,12 +32,12 @@ Apply these rules to every file under `src/`. This is a pure client-side SPA —
 
 ## State boundary (in priority order)
 
-| Priority | Use it for | Tool |
-|---|---|---|
-| 1 | Filters, sort, pagination, current tab, search query | URL search params (`useSearchParams`) |
-| 2 | Anything that came from the server | TanStack Query (`useQuery`, `useMutation`) |
-| 3 | Cross-feature client-only state (auth user cache, cart, UI theme) | Zustand (`create((set) => …)`) |
-| 4 | Component-local UI state | `useState` / `useReducer` |
+| Priority | Use it for                                                        | Tool                                       |
+| -------- | ----------------------------------------------------------------- | ------------------------------------------ |
+| 1        | Filters, sort, pagination, current tab, search query              | URL search params (`useSearchParams`)      |
+| 2        | Anything that came from the server                                | TanStack Query (`useQuery`, `useMutation`) |
+| 3        | Cross-feature client-only state (auth user cache, cart, UI theme) | Zustand (`create((set) => …)`)             |
+| 4        | Component-local UI state                                          | `useState` / `useReducer`                  |
 
 Rules:
 

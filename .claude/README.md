@@ -4,33 +4,33 @@ Curated subset of [Everything Claude Code (ECC)](https://github.com/affaan-m/eve
 
 ## Inventory
 
-| Folder | Contents |
-|---|---|
-| `agents/` | 11 specialist subagents (Next.js' `database-reviewer` excluded — no backend) |
-| `commands/` | 15 slash commands (13 from ECC + `/tdd` shortcut + `/a11y-architect` shortcut) |
-| `skills/` | 11 reusable skills (Next.js-only `nextjs-turbopack` and `prisma-patterns` excluded) |
-| `rules/common/` | 10 cross-language baseline rules (coding-style, testing, security, …) |
-| `rules/typescript/` | 5 TypeScript-specific rules |
-| `rules/web/` | 7 web-frontend rules (patterns, testing, performance, security, hooks, design-quality, coding-style) |
-| `rules/react-spa.md` | React 19 client-side SPA conventions (replaces Next.js' `nextjs-app-router.md`) |
-| `hooks/scripts/vite-public-env-guard.mjs` | PreToolUse guard that blocks writing secret-like values to `VITE_*` env vars |
-| `settings.json` | permissions + hook wiring (Vite/Vitest/Playwright commands) |
+| Folder                                    | Contents                                                                                             |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `agents/`                                 | 11 specialist subagents (Next.js' `database-reviewer` excluded — no backend)                         |
+| `commands/`                               | 15 slash commands (13 from ECC + `/tdd` shortcut + `/a11y-architect` shortcut)                       |
+| `skills/`                                 | 11 reusable skills (Next.js-only `nextjs-turbopack` and `prisma-patterns` excluded)                  |
+| `rules/common/`                           | 10 cross-language baseline rules (coding-style, testing, security, …)                                |
+| `rules/typescript/`                       | 5 TypeScript-specific rules                                                                          |
+| `rules/web/`                              | 7 web-frontend rules (patterns, testing, performance, security, hooks, design-quality, coding-style) |
+| `rules/react-spa.md`                      | React 19 client-side SPA conventions (replaces Next.js' `nextjs-app-router.md`)                      |
+| `hooks/scripts/vite-public-env-guard.mjs` | PreToolUse guard that blocks writing secret-like values to `VITE_*` env vars                         |
+| `settings.json`                           | permissions + hook wiring (Vite/Vitest/Playwright commands)                                          |
 
 ## Agents
 
-| Agent | When to use |
-|---|---|
-| `code-reviewer` | After any non-trivial change — diff quality, reuse, correctness, security. |
-| `code-architect` | Architecture / system design / cross-cutting decisions. |
-| `typescript-reviewer` | TS-specific review — types, generics, narrowing, strictness. |
-| `a11y-architect` | WCAG 2.2 compliance on forms, modals, navigation, focus management. |
-| `e2e-runner` | Playwright E2E flakiness / new specs. |
-| `code-explorer` | Codebase navigation — "where is X / what touches Y?". |
-| `refactor-cleaner` | Surgical refactors and dead-code removal. |
-| `doc-updater` | Keep README, CLAUDE.md, AGENTS.md, inline docs in sync with code. |
-| `docs-lookup` | Fetch authoritative library/framework docs via Context7. |
-| `security-reviewer` | OWASP Top 10 — input validation, authn/authz, secret handling, injection. |
-| `tdd-guide` | Enforce test-first — RED → GREEN → REFACTOR. |
+| Agent                 | When to use                                                                |
+| --------------------- | -------------------------------------------------------------------------- |
+| `code-reviewer`       | After any non-trivial change — diff quality, reuse, correctness, security. |
+| `code-architect`      | Architecture / system design / cross-cutting decisions.                    |
+| `typescript-reviewer` | TS-specific review — types, generics, narrowing, strictness.               |
+| `a11y-architect`      | WCAG 2.2 compliance on forms, modals, navigation, focus management.        |
+| `e2e-runner`          | Playwright E2E flakiness / new specs.                                      |
+| `code-explorer`       | Codebase navigation — "where is X / what touches Y?".                      |
+| `refactor-cleaner`    | Surgical refactors and dead-code removal.                                  |
+| `doc-updater`         | Keep README, CLAUDE.md, AGENTS.md, inline docs in sync with code.          |
+| `docs-lookup`         | Fetch authoritative library/framework docs via Context7.                   |
+| `security-reviewer`   | OWASP Top 10 — input validation, authn/authz, secret handling, injection.  |
+| `tdd-guide`           | Enforce test-first — RED → GREEN → REFACTOR.                               |
 
 ## Slash commands
 

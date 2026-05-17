@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      radix:
+        patterns:
+          - '@radix-ui/*'
+      tanstack:
+        patterns:
+          - '@tanstack/*'
+      testing:
+        patterns:
+          - vitest
+          - '@vitest/*'
+          - '@testing-library/*'
+          - jsdom
+          - msw
+      lint:
+        patterns:
+          - eslint
+          - 'eslint-plugin-*'
+          - typescript-eslint
+          - prettier
+      build:
+        patterns:
+          - vite
+          - '@vitejs/*'
+          - typescript
+          - tailwindcss
+          - '@tailwindcss/*'
+
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly

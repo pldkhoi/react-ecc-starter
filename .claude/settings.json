@@ -11,6 +11,8 @@
       "Bash(bun run test)",
       "Bash(bun run test:*)",
       "Bash(bun run format)",
+      "Bash(bun run format:*)",
+      "Bash(bun run prepare)",
       "Bash(bun run security:scan)",
       "Bash(bun run security:fix)",
       "Bash(bun install)",

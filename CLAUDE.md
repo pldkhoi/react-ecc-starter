@@ -71,15 +71,15 @@ For Playwright first run: `bunx playwright install` to download browsers.
 
 ## Claude Code assets (`.claude/`)
 
-| Folder | Contents |
-|---|---|
-| `.claude/commands/` | 15 slash commands (13 ECC + `/tdd` + `/a11y-architect` shortcuts) |
-| `.claude/agents/` | 11 specialist subagents |
-| `.claude/skills/` | 11 reusable skills |
-| `.claude/rules/` | common + typescript + web rules + `react-spa.md` |
-| `.claude/hooks/scripts/vite-public-env-guard.mjs` | `VITE_*` secret-guard hook |
-| `.claude/settings.json` | permissions + hook wiring |
-| `.claude/README.md` | full inventory and orchestration notes |
+| Folder                                            | Contents                                                          |
+| ------------------------------------------------- | ----------------------------------------------------------------- |
+| `.claude/commands/`                               | 15 slash commands (13 ECC + `/tdd` + `/a11y-architect` shortcuts) |
+| `.claude/agents/`                                 | 11 specialist subagents                                           |
+| `.claude/skills/`                                 | 11 reusable skills                                                |
+| `.claude/rules/`                                  | common + typescript + web rules + `react-spa.md`                  |
+| `.claude/hooks/scripts/vite-public-env-guard.mjs` | `VITE_*` secret-guard hook                                        |
+| `.claude/settings.json`                           | permissions + hook wiring                                         |
+| `.claude/README.md`                               | full inventory and orchestration notes                            |
 
 See `.claude/README.md` for the full inventory.
 
@@ -114,20 +114,20 @@ See `.claude/README.md` for the full inventory.
 
 ## React-SPA conventions
 
-| Topic | Rule |
-|---|---|
-| Components | PascalCase function components. **Never** `React.FC`. Default export for single-purpose files, named export otherwise. |
-| Custom hooks | `use*` prefix. One responsibility per hook. Lazy-access `window`/`localStorage` inside effects, not during render. |
-| Stores | One Zustand store per domain (`useAuthStore`, `useCartStore`). Slice pattern past ~100 lines. Actions, not setters. |
-| Queries | `useXyzQuery` / `useXyzMutation`. Query keys are arrays starting with the domain: `['users', userId]`. Mutations invalidate affected lists in `onSuccess`. |
-| Reusable components | `src/components/ui/*` for primitives (Button, Input, Dialog). `src/components/<feature>/*` for feature-bound. |
-| Imports | `@/` alias only. Never `../../`. |
-| Styling | Tailwind via `className`. Use `cn()` from `@/lib/cn` for conditional classes. Design tokens in `@theme {}`. |
-| Forms | React Hook Form + Zod once forms get past trivial. |
-| Routing | React Router v7 data router. `React.lazy` + `<Suspense>` at the route element. `errorElement` per top-level route. |
-| State boundary | URL > TanStack Query > Zustand > component `useState`. Pick the highest-priority one that fits. |
-| Code splitting | Route-level via `React.lazy`. Component-level for heavy libraries (charts, rich text, 3D). |
-| Memoization | The React Compiler handles it. **Do not** add manual `useMemo` / `useCallback` / `React.memo` without a profiled reason. |
+| Topic               | Rule                                                                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Components          | PascalCase function components. **Never** `React.FC`. Default export for single-purpose files, named export otherwise.                                     |
+| Custom hooks        | `use*` prefix. One responsibility per hook. Lazy-access `window`/`localStorage` inside effects, not during render.                                         |
+| Stores              | One Zustand store per domain (`useAuthStore`, `useCartStore`). Slice pattern past ~100 lines. Actions, not setters.                                        |
+| Queries             | `useXyzQuery` / `useXyzMutation`. Query keys are arrays starting with the domain: `['users', userId]`. Mutations invalidate affected lists in `onSuccess`. |
+| Reusable components | `src/components/ui/*` for primitives (Button, Input, Dialog). `src/components/<feature>/*` for feature-bound.                                              |
+| Imports             | `@/` alias only. Never `../../`.                                                                                                                           |
+| Styling             | Tailwind via `className`. Use `cn()` from `@/lib/cn` for conditional classes. Design tokens in `@theme {}`.                                                |
+| Forms               | React Hook Form + Zod once forms get past trivial.                                                                                                         |
+| Routing             | React Router v7 data router. `React.lazy` + `<Suspense>` at the route element. `errorElement` per top-level route.                                         |
+| State boundary      | URL > TanStack Query > Zustand > component `useState`. Pick the highest-priority one that fits.                                                            |
+| Code splitting      | Route-level via `React.lazy`. Component-level for heavy libraries (charts, rich text, 3D).                                                                 |
+| Memoization         | The React Compiler handles it. **Do not** add manual `useMemo` / `useCallback` / `React.memo` without a profiled reason.                                   |
 
 See `.claude/rules/react-spa.md` for the full conventions list, including anti-patterns.
 

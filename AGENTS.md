@@ -20,19 +20,19 @@ This React starter ships with 11 specialist subagents curated from [Everything C
 
 ### Roster
 
-| Agent | When to use |
-|---|---|
-| `code-reviewer` | After any non-trivial code change — reviews the diff for quality, reuse, correctness, and security. |
-| `code-architect` | Architecture / system design / cross-cutting decisions. Use before significant new features. |
-| `typescript-reviewer` | TypeScript-specific review — types, generics, narrowing, inference, strictness. |
-| `a11y-architect` | WCAG 2.2 compliance — forms, modals, navigation, focus management, ARIA. Use after UI changes. Also exposed as `/a11y-architect`. |
-| `e2e-runner` | Playwright end-to-end testing — write or fix flaky E2E tests. |
-| `code-explorer` | Codebase navigation — "where is X defined?" / "what touches Y?". |
-| `refactor-cleaner` | Surgical refactors — extract helpers, remove duplication, simplify control flow. |
-| `doc-updater` | Keep README, CLAUDE.md, AGENTS.md, and inline docs in sync with code. |
-| `docs-lookup` | Fetch authoritative docs for a library or framework. |
-| `security-reviewer` | OWASP Top 10 — input validation, authn/authz, secret handling, injection. |
-| `tdd-guide` | Enforce test-first discipline — fail a test, then make it pass. Also exposed as `/tdd`. |
+| Agent                 | When to use                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `code-reviewer`       | After any non-trivial code change — reviews the diff for quality, reuse, correctness, and security.                               |
+| `code-architect`      | Architecture / system design / cross-cutting decisions. Use before significant new features.                                      |
+| `typescript-reviewer` | TypeScript-specific review — types, generics, narrowing, inference, strictness.                                                   |
+| `a11y-architect`      | WCAG 2.2 compliance — forms, modals, navigation, focus management, ARIA. Use after UI changes. Also exposed as `/a11y-architect`. |
+| `e2e-runner`          | Playwright end-to-end testing — write or fix flaky E2E tests.                                                                     |
+| `code-explorer`       | Codebase navigation — "where is X defined?" / "what touches Y?".                                                                  |
+| `refactor-cleaner`    | Surgical refactors — extract helpers, remove duplication, simplify control flow.                                                  |
+| `doc-updater`         | Keep README, CLAUDE.md, AGENTS.md, and inline docs in sync with code.                                                             |
+| `docs-lookup`         | Fetch authoritative docs for a library or framework.                                                                              |
+| `security-reviewer`   | OWASP Top 10 — input validation, authn/authz, secret handling, injection.                                                         |
+| `tdd-guide`           | Enforce test-first discipline — fail a test, then make it pass. Also exposed as `/tdd`.                                           |
 
 > **No `database-reviewer`** in this starter — there is no data layer. Copy it from the canonical ECC repo if you add one.
 

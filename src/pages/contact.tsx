@@ -21,7 +21,10 @@ import { toast } from '@/components/ui/use-toast';
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Enter a valid email address'),
-  message: z.string().min(10, 'Message must be at least 10 characters').max(500, 'Maximum 500 characters'),
+  message: z
+    .string()
+    .min(10, 'Message must be at least 10 characters')
+    .max(500, 'Maximum 500 characters'),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -90,7 +93,9 @@ export default function ContactPage() {
                     <FormControl>
                       <Textarea rows={5} placeholder="How can we help?" {...field} />
                     </FormControl>
-                    <FormDescription>Tell us about your project (10-500 characters).</FormDescription>
+                    <FormDescription>
+                      Tell us about your project (10-500 characters).
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}

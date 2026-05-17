@@ -13,7 +13,12 @@ interface MockResponseInit {
 
 function mockFetch(init: MockResponseInit) {
   const status = init.status ?? 200;
-  const text = init.body === undefined ? '' : typeof init.body === 'string' ? init.body : JSON.stringify(init.body);
+  const text =
+    init.body === undefined
+      ? ''
+      : typeof init.body === 'string'
+        ? init.body
+        : JSON.stringify(init.body);
   const response = {
     ok: init.ok ?? (status >= 200 && status < 300),
     status,

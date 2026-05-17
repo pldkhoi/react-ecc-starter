@@ -13,9 +13,7 @@ export default function DashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-muted-foreground">Signed in as</p>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {user?.name ?? 'Unknown user'}
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{user?.name ?? 'Unknown user'}</h1>
           <p className="text-sm text-muted-foreground">{user?.email}</p>
         </div>
         <Button variant="outline" onClick={logout}>

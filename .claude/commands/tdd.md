@@ -1,6 +1,6 @@
 ---
 description: Start a Red-Green-Refactor TDD cycle via the tdd-guide agent. Pass the feature, function, or bug to drive tests-first.
-argument-hint: "[feature description | path/to/file | bug summary]"
+argument-hint: '[feature description | path/to/file | bug summary]'
 ---
 
 # TDD Command

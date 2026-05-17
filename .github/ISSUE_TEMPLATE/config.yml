@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/affaan-m/everything-claude-code/blob/main/SECURITY.md
+    about: Please follow SECURITY.md for vulnerability disclosure — do NOT open a public issue.
+  - name: Documentation
+    url: https://github.com/affaan-m/everything-claude-code
+    about: For ECC (Everything Claude Code) documentation, see the upstream project.

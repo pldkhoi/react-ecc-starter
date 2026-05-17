@@ -25,7 +25,9 @@ export function PostList() {
           <AlertCircle className="h-4 w-4" />
           Failed to load posts
         </div>
-        <p className="text-muted-foreground">{error instanceof Error ? error.message : 'Unknown error'}</p>
+        <p className="text-muted-foreground">
+          {error instanceof Error ? error.message : 'Unknown error'}
+        </p>
         <Button variant="outline" size="sm" onClick={() => void refetch()}>
           <RefreshCw className="h-4 w-4" />
           Try again
