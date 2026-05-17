@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -76,9 +76,13 @@ jobs:
     timeout-minutes: 20
     needs: quality
     if: github.event_name == 'pull_request'
+    env:
+      # E2E runs against the dev server with MSW handlers; the build job above
+      # ships production code with mocks off.
+      VITE_USE_MOCKS: 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
