@@ -9,6 +9,11 @@ export default mergeConfig(
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
       css: true,
+      env: {
+        VITE_APP_NAME: 'react-ecc-starter-test',
+        VITE_API_URL: 'http://localhost:4000',
+        VITE_USE_MOCKS: 'false',
+      },
       exclude: ['node_modules', 'dist', 'tests/e2e/**'],
       coverage: {
         provider: 'v8',
@@ -34,8 +39,26 @@ export default mergeConfig(
           // Visual layout shells — test via E2E
           'src/components/layout/**',
           'src/components/theme/**',
+          // Feature components — test via E2E (mount + user flow)
+          'src/components/auth/**',
+          'src/components/posts/**',
           // Pages — test via E2E
           'src/pages/**',
+          // Thin API wrappers around request() — covered by MSW E2E
+          'src/api/**',
+          // TanStack Query hooks — covered by E2E (rendering + network)
+          'src/hooks/use-auth.ts',
+          'src/hooks/use-post-query.ts',
+          'src/hooks/use-posts-query.ts',
+          'src/hooks/use-create-post-mutation.ts',
+          'src/hooks/use-update-post-mutation.ts',
+          'src/hooks/use-delete-post-mutation.ts',
+          // Config + one-liner utilities + Zod schemas — validated through usage
+          'src/lib/cn.ts',
+          'src/lib/query-client.ts',
+          'src/types/**',
+          // MSW handlers + worker setup — exercised by E2E and dev runtime
+          'src/mocks/**',
         ],
       },
     },
