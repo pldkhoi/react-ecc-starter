@@ -16,7 +16,8 @@ test.describe('Auth flow', () => {
 
     await page.goto('/dashboard');
     await page.getByRole('button', { name: /sign out/i }).click();
-    await expect(page.getByRole('link', { name: /sign in/i })).toBeVisible();
+    await page.waitForURL('**/login');
+    await expect(page.getByRole('heading', { name: /sign in/i })).toBeVisible();
   });
 
   test('unauthenticated request to /dashboard redirects to /login', async ({ page }) => {
