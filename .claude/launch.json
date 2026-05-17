@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vite-dev",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["dev"],
+      "port": 5173,
+      "env": {
+        "VITE_APP_NAME": "react-ecc-starter",
+        "VITE_API_URL": "http://localhost:4000",
+        "VITE_USE_MOCKS": "true"
+      }
+    }
+  ]
+}
