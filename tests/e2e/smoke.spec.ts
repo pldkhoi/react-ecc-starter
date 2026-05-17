@@ -33,6 +33,6 @@ test.describe('Smoke', () => {
     await page.getByLabel('Email').fill('jane@example.com');
     await page.getByLabel('Message').fill('This is a sufficiently long message.');
     await page.getByRole('button', { name: /send message/i }).click();
-    await expect(page.getByText(/message sent/i)).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText('Message sent', { exact: true })).toBeVisible({ timeout: 5_000 });
   });
 });
