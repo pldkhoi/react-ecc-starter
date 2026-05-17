@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
 
 import { ProtectedRoute } from '@/components/auth/protected-route';
+import { RouteErrorBoundary } from '@/components/error/route-error-boundary';
 import { AppLayout } from '@/components/layout/app-layout';
 
 const HomePage = lazy(() => import('@/pages/home'));
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'contact', element: <ContactPage /> },

@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "home": "Home",
+    "contact": "Contact",
+    "dashboard": "Dashboard",
+    "posts": "Posts",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "actions": {
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "back": "Back"
+  },
+  "state": {
+    "loading": "Loading…",
+    "refreshing": "Refreshing…",
+    "checkingSession": "Checking session…"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "An unexpected error happened. You can try again or refresh the page.",
+    "routeTitle": "We couldn't load this page",
+    "reload": "Reload"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "toggleTheme": "Toggle color theme",
+    "toggleLanguage": "Toggle language"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "footer": {
+    "tagline": "Built with React 19 + Vite."
+  }
+}

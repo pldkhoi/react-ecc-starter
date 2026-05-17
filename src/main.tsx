@@ -4,9 +4,12 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { RouterProvider } from 'react-router';
 
+import { SkipLink } from '@/components/a11y/skip-link';
+import { RootErrorBoundary } from '@/components/error/root-error-boundary';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { env } from '@/env';
+import '@/lib/i18n';
 import { queryClient } from '@/lib/query-client';
 import { router } from '@/router';
 import { useAuthStore } from '@/stores/auth';
@@ -28,13 +31,16 @@ async function bootstrap() {
 
   createRoot(rootElement).render(
     <StrictMode>
-      <ThemeProvider defaultTheme="system">
-        <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} />
-          <Toaster />
-          {env.isDev ? <ReactQueryDevtools initialIsOpen={false} /> : null}
-        </QueryClientProvider>
-      </ThemeProvider>
+      <RootErrorBoundary>
+        <ThemeProvider defaultTheme="system">
+          <QueryClientProvider client={queryClient}>
+            <SkipLink />
+            <RouterProvider router={router} />
+            <Toaster />
+            {env.isDev ? <ReactQueryDevtools initialIsOpen={false} /> : null}
+          </QueryClientProvider>
+        </ThemeProvider>
+      </RootErrorBoundary>
     </StrictMode>,
   );
 }

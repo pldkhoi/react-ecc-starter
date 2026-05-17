@@ -42,6 +42,12 @@ export default mergeConfig(
           // Feature components — test via E2E (mount + user flow)
           'src/components/auth/**',
           'src/components/posts/**',
+          'src/components/a11y/**',
+          'src/components/error/**',
+          // i18n init module — wires global side-effect; verified by E2E
+          'src/lib/i18n.ts',
+          // Locale JSON imports — content, not logic
+          'src/locales/**',
           // Pages — test via E2E
           'src/pages/**',
           // Thin API wrappers around request() — covered by MSW E2E

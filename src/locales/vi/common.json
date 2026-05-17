@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "contact": "Liên hệ",
+    "dashboard": "Bảng điều khiển",
+    "posts": "Bài viết",
+    "signIn": "Đăng nhập",
+    "signOut": "Đăng xuất"
+  },
+  "actions": {
+    "create": "Tạo mới",
+    "edit": "Chỉnh sửa",
+    "delete": "Xoá",
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "retry": "Thử lại",
+    "back": "Quay lại"
+  },
+  "state": {
+    "loading": "Đang tải…",
+    "refreshing": "Đang làm mới…",
+    "checkingSession": "Đang kiểm tra phiên đăng nhập…"
+  },
+  "errors": {
+    "title": "Đã có lỗi xảy ra",
+    "description": "Một lỗi không mong đợi vừa xảy ra. Bạn có thể thử lại hoặc tải lại trang.",
+    "routeTitle": "Không thể tải trang này",
+    "reload": "Tải lại"
+  },
+  "a11y": {
+    "skipToContent": "Bỏ qua đến nội dung chính",
+    "toggleTheme": "Chuyển chế độ màu",
+    "toggleLanguage": "Chuyển ngôn ngữ"
+  },
+  "theme": {
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống"
+  },
+  "language": {
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "footer": {
+    "tagline": "Xây dựng với React 19 + Vite."
+  }
+}
