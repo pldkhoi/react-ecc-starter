@@ -1,4 +1,11 @@
-import { createContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 
 export type Theme = 'dark' | 'light' | 'system';
 
@@ -23,17 +30,20 @@ const initialState: ThemeProviderState = {
 // eslint-disable-next-line react-refresh/only-export-components
 export const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
-function getSystemTheme(): 'dark' | 'light' {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const PREFERS_DARK = '(prefers-color-scheme: dark)';
+
+function subscribeSystemTheme(notify: () => void): () => void {
+  const mq = window.matchMedia(PREFERS_DARK);
+  mq.addEventListener('change', notify);
+  return () => mq.removeEventListener('change', notify);
 }
 
-function applyTheme(theme: Theme): 'dark' | 'light' {
-  const root = window.document.documentElement;
-  root.classList.remove('light', 'dark');
-  const resolved = theme === 'system' ? getSystemTheme() : theme;
-  root.classList.add(resolved);
-  return resolved;
+function getSystemTheme(): 'dark' | 'light' {
+  return window.matchMedia(PREFERS_DARK).matches ? 'dark' : 'light';
+}
+
+function getServerSystemTheme(): 'dark' | 'light' {
+  return 'light';
 }
 
 export function ThemeProvider({
@@ -46,27 +56,28 @@ export function ThemeProvider({
     const stored = window.localStorage.getItem(storageKey) as Theme | null;
     return stored ?? defaultTheme;
   });
-  const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>(() => {
-    if (typeof window === 'undefined') return 'light';
-    return theme === 'system' ? getSystemTheme() : theme;
-  });
+
+  const systemTheme = useSyncExternalStore(
+    subscribeSystemTheme,
+    getSystemTheme,
+    getServerSystemTheme,
+  );
+
+  const resolvedTheme: 'dark' | 'light' = theme === 'system' ? systemTheme : theme;
 
   useEffect(() => {
-    setResolvedTheme(applyTheme(theme));
-  }, [theme]);
+    const root = window.document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(resolvedTheme);
+  }, [resolvedTheme]);
 
-  useEffect(() => {
-    if (theme !== 'system') return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => setResolvedTheme(applyTheme('system'));
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [theme]);
-
-  const setTheme = (next: Theme) => {
-    window.localStorage.setItem(storageKey, next);
-    setThemeState(next);
-  };
+  const setTheme = useCallback(
+    (next: Theme) => {
+      window.localStorage.setItem(storageKey, next);
+      setThemeState(next);
+    },
+    [storageKey],
+  );
 
   return (
     <ThemeProviderContext.Provider value={{ theme, resolvedTheme, setTheme }}>
