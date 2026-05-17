@@ -1,82 +1,109 @@
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCounterStore } from '@/stores/counter';
-import { cn } from '@/lib/cn';
+
+const features = [
+  {
+    title: 'React 19 + Compiler',
+    description: 'Automatic memoization, no manual useMemo/useCallback.',
+  },
+  {
+    title: 'TanStack Query + Zustand',
+    description: 'Server state and client state with clear boundaries.',
+  },
+  {
+    title: 'Tailwind v4 + shadcn/ui',
+    description: 'Design tokens via @theme {} and headless Radix primitives.',
+  },
+  {
+    title: 'TDD + 80% coverage',
+    description: 'Vitest + Testing Library + Playwright wired in.',
+  },
+];
 
 export default function HomePage() {
   const { count, increment, decrement, reset } = useCounterStore();
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-12 px-6 py-20">
-      <header className="space-y-3">
-        <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">react-ecc-starter</p>
-        <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
-          React 19 + Vite + Claude Code
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-16">
+      <section className="space-y-6">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+          <Sparkles className="h-3 w-3" aria-hidden="true" />
+          Production-grade React SPA boilerplate
+        </span>
+        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          Ship React apps faster, the right way.
         </h1>
-        <p className="max-w-prose text-base text-zinc-600">
-          Client-side SPA scaffold wired with Everything Claude Code assets. Edit{' '}
-          <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm text-zinc-800">
-            src/pages/home.tsx
-          </code>{' '}
-          and save to see HMR in action.
+        <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+          A batteries-included starter with auth scaffolding, shadcn/ui primitives, theme, i18n,
+          forms, and a typed HTTP layer. Wired with Claude Code agents and security guards out of
+          the box.
         </p>
-      </header>
-
-      <section
-        aria-labelledby="counter-heading"
-        className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm"
-      >
-        <h2 id="counter-heading" className="mb-6 text-lg font-medium text-zinc-900">
-          Zustand store demo
-        </h2>
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={decrement}
-            className={cn(
-              'rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700',
-              'hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900',
-            )}
-            aria-label="Decrement counter"
-          >
-            −
-          </button>
-          <output
-            aria-live="polite"
-            className="min-w-[3rem] text-center text-2xl font-semibold tabular-nums text-zinc-900"
-          >
-            {count}
-          </output>
-          <button
-            type="button"
-            onClick={increment}
-            className={cn(
-              'rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700',
-              'hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900',
-            )}
-            aria-label="Increment counter"
-          >
-            +
-          </button>
-          <button
-            type="button"
-            onClick={reset}
-            className="ml-auto text-sm text-zinc-500 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
-          >
-            Reset
-          </button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <Link to="/contact">
+              Try the form demo
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <a
+              href="https://github.com/affaan-m/everything-claude-code"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View ECC docs
+            </a>
+          </Button>
         </div>
       </section>
 
-      <footer className="text-sm text-zinc-500">
-        See{' '}
-        <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs text-zinc-700">
-          CLAUDE.md
-        </code>{' '}
-        for project conventions and{' '}
-        <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs text-zinc-700">
-          AGENTS.md
-        </code>{' '}
-        for the agent roster.
-      </footer>
-    </main>
+      <section aria-labelledby="features-heading" className="space-y-6">
+        <h2 id="features-heading" className="text-2xl font-semibold tracking-tight">
+          What&apos;s included
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {features.map((feature) => (
+            <Card key={feature.title}>
+              <CardHeader>
+                <CardTitle>{feature.title}</CardTitle>
+                <CardDescription>{feature.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Zustand store demo</CardTitle>
+          <CardDescription>
+            Counter state managed by a Zustand store. Persisted across HMR reloads in dev.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="icon" onClick={decrement} aria-label="Decrement">
+              −
+            </Button>
+            <output
+              aria-live="polite"
+              className="min-w-[3rem] text-center text-2xl font-semibold tabular-nums"
+            >
+              {count}
+            </output>
+            <Button variant="outline" size="icon" onClick={increment} aria-label="Increment">
+              +
+            </Button>
+            <Button variant="ghost" size="sm" onClick={reset} className="ml-auto">
+              Reset
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

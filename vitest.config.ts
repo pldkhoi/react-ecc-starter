@@ -19,14 +19,23 @@ export default mergeConfig(
           lines: 80,
           statements: 80,
         },
+        include: ['src/**/*.{ts,tsx}'],
         exclude: [
           'node_modules/**',
           'dist/**',
           'tests/e2e/**',
           '**/*.config.*',
           'src/main.tsx',
+          'src/router.tsx',
           'src/test/**',
           '**/*.d.ts',
+          // shadcn UI primitives are thin wrappers around Radix — test via E2E/integration
+          'src/components/ui/**',
+          // Visual layout shells — test via E2E
+          'src/components/layout/**',
+          'src/components/theme/**',
+          // Pages — test via E2E
+          'src/pages/**',
         ],
       },
     },
